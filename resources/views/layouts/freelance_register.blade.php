@@ -46,7 +46,7 @@
                                     <i class="far fa-user-circle"></i>
                                 </span>
                                 <div class="avtar_decrp">
-                                    <h6 class="m-0">USER</h6>
+                                    <h6 class="m-0">{{auth()->user()->firstname}} {{auth()->user()->lastname}}</h6>
                                     <p class="m-0">Web3 Professional</p>
                                 </div>
                             </li>
