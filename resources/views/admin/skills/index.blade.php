@@ -35,7 +35,7 @@
                     <table id="example" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
-                                <th> Sno.</th>
+                                <th>Sno.</th>
                                 <th>Title</th>
                                 <th>Skill</th>
                                 <th>Actions</th>
@@ -52,6 +52,8 @@
                                 <td>
                                     <div class="d-flex order-actions">
                                         <a href="{{route('admin.skills.edit',['id'=>$skill->id])}}" class=""><i class='bx bxs-edit'></i></a>
+                                        <a href="javascript:;" data-id = '{{$skill->id}}' class="ms-3 delete_skill"><i class='bx bxs-trash'></i></a>
+
                                     </div>
                                 </td>
                             </tr>
@@ -71,6 +73,44 @@
 <script>
 		$(document).ready(function() {
 			$('#example').DataTable();
-		  } );
+            $('.delete_skill').on('click',function(e){
+                var id = $(this).data('id')
+                swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to delete this!",
+                    type: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!',
+                    showLoaderOnConfirm: true,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            $.ajax({
+                                url: '/admin/skills/delete',
+                                type: "POST",
+                                data: {
+                                    "_token": "{{ csrf_token() }}",
+                                    id: id,
+                                },
+                                dataType: "json",
+                                success: function (response) {
+                                    swal.fire("Saved!", "", "success");
+                                    location.reload();
+                                },
+                                error: function (xhr, ajaxOptions, thrownError) {
+                                    swal.fire(
+                                        "Error deleting!!",
+                                        "Please try again",
+                                        "error"
+                                    );
+                                },
+                            });
+                        } else if (result.isDenied) {
+                            swal.fire("Changes are not saved", "", "info");
+                        }
+                    });
+            });
+		  });
 	</script>
 @endsection
