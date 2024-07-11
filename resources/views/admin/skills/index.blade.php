@@ -96,7 +96,9 @@
                                 dataType: "json",
                                 success: function (response) {
                                     swal.fire("Saved!", "", "success");
-                                    location.reload();
+                                    setTimeout(function () {
+                                        location.reload();
+                                    }, 500);
                                 },
                                 error: function (xhr, ajaxOptions, thrownError) {
                                     swal.fire(
